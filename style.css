@@ -1,0 +1,177 @@
+@font-face {
+    font-family: 'Montserrat';
+    src: url(fonts/Montserrat/Montserrat-VariableFont_wght.ttf) format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Fraunces';
+    src: url(fonts/Fraunces/Fraunces-VariableFont_SOFT\,WONK\,opsz\,wght.ttf) format('truetype');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --font-family-heading: 'Fraunces';
+    --font-family-normal: 'Montserrat';
+    --font-weight-normal: 500;
+    --font-weight-bold: 700;
+
+    --color-green-500: hsl(158, 36%, 37%);
+    --color-green-700: hsl(158, 42%, 18%);
+    --color-black: hsl(212, 21%, 14%);
+    --color-grey: hsl(228, 12%, 48%);
+    --color-cream: hsl(30, 38%, 92%);
+    --color-white: hsl(0, 0%, 100%);
+
+    --radius-standard: 12px;
+    --radius-small: 6px;
+
+    --spacing-tag: 0.3rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--color-cream);
+}
+.product-image {
+    width: 100%;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-white);
+    margin: 1rem;
+    border-radius: var(--radius-small);
+    overflow: hidden;
+    max-width: 34.5rem;
+}
+
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-information {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+}
+
+.product-tag {
+    font-family: var(--font-family-normal);
+    text-transform: uppercase;
+    font-weight: var(--font-weight-normal);
+    font-size: 0.875rem;
+    letter-spacing: var(--spacing-tag);
+    color: var(--color-grey);
+}
+
+.product-title {
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-bold);
+    font-size: 2rem;
+    color: var(--color-black);
+}
+
+.product-description {
+    font-family: var(--font-family-normal);
+    font-weight: var(--font-weight-normal);
+    font-size:  0.875rem;
+    color: var(--color-grey);
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-family-heading);
+    gap: 1rem;
+}
+
+.product-price strong{
+    font-size: 2rem;
+    color: var(--color-green-500);
+}
+
+.product-price del{
+    font-size:  0.875rem;
+    color: var(--color-grey);
+}
+
+.add-to-cart-button {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-green-500);
+    border: none;
+    border-radius: var(--radius-standard);
+    padding: 1rem;
+    font-family: var(--font-family-normal);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-normal);
+    color: var(--color-white);
+    cursor: pointer;
+
+    transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    will-change: transform;
+}
+
+.add-to-cart-button:hover,
+.add-to-cart-button:focus-visible {
+    background-color: var(--color-green-700);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+
+.add-to-cart-button:active {
+    transform: scale(0.97);
+    box-shadow: none;
+    transition: transform 0.05s ease;
+}
+
+.add-to-cart-button img {
+    pointer-events: none;
+}
+
+@media (min-width: 31.3em) {
+    .product-card {
+        flex-direction: row;
+        max-width: 34.5rem;
+        border-radius: var(--radius-standard);
+    }
+
+    .product-image {
+        flex: 1;
+        width: 50%;
+    }
+
+    .product-information {
+        flex: 1;
+        width: 50%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
